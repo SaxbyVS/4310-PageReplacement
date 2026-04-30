@@ -5,7 +5,7 @@ import java.util.*;
 
 public class ReferenceStringFileReader {
 
-    public static List<List<Integer>> readFromFile(String filename) {
+    public static List<List<Integer>> readFromFile(String filename, int length) {
         List<List<Integer>> allData = new ArrayList<>();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
@@ -17,8 +17,8 @@ public class ReferenceStringFileReader {
                 if (line.isEmpty()) {
                     continue;
                 }
-                if (line.length() != 30) {
-                    System.out.println("Skipping invalid line (length not 30): " + line);
+                if (line.length() != length) {
+                    System.out.println("Skipping invalid line (length not " + length + "): " + line);
                     continue;
                 }
 
@@ -37,7 +37,7 @@ public class ReferenceStringFileReader {
                 if (valid) {
                     allData.add(pages);
                 } else {
-                    System.out.println("Skipping invalid line (must contain digits 0-7 only): " + line);
+                    System.out.println("Skipping invalid line (must contain allowed digits only): " + line);
                 }
             }
         } catch (IOException e) {

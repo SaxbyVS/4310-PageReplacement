@@ -20,7 +20,7 @@ public class FIFO implements PageReplacementAlgorithm {
         for (int page : referenceString) {
             boolean fault = false;
 
-            if (!frameList.contains(page)) { //page is in frame list
+            if (!frameList.contains(page)) { //page is not in frame list
                 fault = true;
                 pageFaultCount++;
 
